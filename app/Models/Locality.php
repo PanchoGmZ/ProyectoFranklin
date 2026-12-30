@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * @use HasFactory<LocalityFactory>
- *
  * @property int $id
  * @property string $name
  * @property string $slug
@@ -16,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Locality extends Model
 {
+    /** @use HasFactory<LocalityFactory> */
     use HasFactory;
 
     protected $fillable = ['name', 'slug', 'is_active'];

@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * @use HasFactory<SeatFactory>
- *
  * @property int $id
  * @property int $vehicle_id
  * @property string $code
@@ -16,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Seat extends Model
 {
+    /** @use HasFactory<SeatFactory> */
     use HasFactory;
 
     protected $fillable = ['code', 'is_sellable'];

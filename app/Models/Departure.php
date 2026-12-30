@@ -2,16 +2,14 @@
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Database\Factories\DepartureFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\CarbonImmutable;
 
 /**
- * @use HasFactory<DepartureFactory>
- *
  * @property int $id
  * @property int $route_id
  * @property int $vehicle_id
@@ -24,6 +22,7 @@ use Illuminate\Support\CarbonImmutable;
  */
 class Departure extends Model
 {
+    /** @use HasFactory<DepartureFactory> */
     use HasFactory;
 
     protected $fillable = ['route_id', 'vehicle_id', 'departs_at', 'fare_minor', 'status'];

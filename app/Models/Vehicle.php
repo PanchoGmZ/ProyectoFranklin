@@ -9,8 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @use HasFactory<VehicleFactory>
- *
  * @property int $id
  * @property string $code
  * @property string $brand
@@ -25,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Vehicle extends Model
 {
+    /** @use HasFactory<VehicleFactory> */
     use HasFactory;
 
     protected $fillable = [

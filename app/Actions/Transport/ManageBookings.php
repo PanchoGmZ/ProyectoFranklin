@@ -135,7 +135,7 @@ class ManageBookings
         abort_unless($before !== null, 404);
 
         return DB::transaction(function () use ($actor, $before): string {
-            $departure = Departure::query()->lockForUpdate()->findOrFail($before->departure_id);
+            $departure = Departure::query()->lockForUpdate()->findOrFail((int) $before->departure_id);
             $reservation = DB::table('reservations')->where('id', $before->id)->lockForUpdate()->first();
             abort_unless($reservation !== null, 404);
             $receipt = DB::table('sales')->where('reservation_id', $reservation->id)->value('receipt_reference');
@@ -166,7 +166,7 @@ class ManageBookings
         abort_unless($reservation !== null, 404);
 
         DB::transaction(function () use ($reservation, $outcome): void {
-            $departure = Departure::query()->lockForUpdate()->findOrFail($reservation->departure_id);
+            $departure = Departure::query()->lockForUpdate()->findOrFail((int) $reservation->departure_id);
             $current = DB::table('reservations')->where('id', $reservation->id)->lockForUpdate()->first();
             $provider = $this->provider->name();
             $order = DB::table('payment_orders')->where('reservation_id', $current->id)->where('provider', $provider)
@@ -243,7 +243,7 @@ class ManageBookings
     {
         Gate::forUser($actor)->authorize('manage-transport');
         $before = DB::table('reservations')->where('id', $reservationId)->first();
-        abort_unless($before, 404);
+        abort_unless($before !== null, 404);
 
         DB::transaction(function () use ($actor, $before, $destinationId, $seatIds): void {
             $departures = Departure::query()->whereKey([$before->departure_id, $destinationId])

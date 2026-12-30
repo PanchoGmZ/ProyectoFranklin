@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @use HasFactory<TransportRouteFactory>
- *
  * @property int $id
  * @property int $origin_locality_id
  * @property int $destination_locality_id
@@ -19,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class TransportRoute extends Model
 {
+    /** @use HasFactory<TransportRouteFactory> */
     use HasFactory;
 
     protected $table = 'routes';
