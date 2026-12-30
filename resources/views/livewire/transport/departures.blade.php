@@ -207,9 +207,7 @@
             <div role="status" class="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-900">{{ session('transport_status') }}</div>
         @endif
 
-        @if ($reservations->isNotEmpty())
-            <section class="space-y-3" aria-label="Reservas registradas">
-                @foreach ($reservations as $reservation)
+        @forelse ($reservations as $reservation)
                     @php
                         $reservationStatus = match ($reservation->status) {
                             'held' => 'Apartada',
@@ -260,14 +258,12 @@
                             </div>
                         </div>
                     </article>
-                @endforeach
-            </section>
-        @else
+        @empty
             <section class="rounded-2xl border border-dashed border-blue-200 bg-white px-5 py-10 text-center">
                 <h2 class="font-bold text-blue-950">Todavía no tienes reservas</h2>
                 <p class="mt-1 text-sm text-zinc-600">Cuando apartes un viaje, aparecerá aquí con su estado y referencia.</p>
                 <a href="{{ route('transport.departures') }}#buscar-salida" class="mt-4 inline-flex min-h-11 items-center rounded-xl bg-blue-800 px-4 text-sm font-bold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">Buscar una salida</a>
             </section>
-        @endif
+        @endforelse
     @endif
 </div>
