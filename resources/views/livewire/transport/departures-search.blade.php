@@ -63,7 +63,9 @@
             @else
                 <div class="grid gap-3 lg:grid-cols-2">
                     @foreach ($departures as $departure)
-                        @php($isSelected = (int) $departureId === (int) $departure->id)
+                    @php
+                        $isSelected = (int) $departureId === (int) $departure->id;
+                    @endphp
                         <article wire:key="departure-{{ $departure->id }}" @class([
                             'rounded-2xl border bg-white p-4 transition-colors sm:p-5',
                             'border-blue-700 ring-2 ring-blue-700/15' => $isSelected,
