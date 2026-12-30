@@ -1,5 +1,5 @@
 <div class="space-y-8">
-    <?php if ($viewMode === 'search') { ?>
+    @if ($viewMode === 'search')
         <section class="grid gap-6 rounded-3xl bg-blue-900 p-6 text-white shadow-sm sm:p-8 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:p-10" aria-labelledby="booking-title">
             <div class="max-w-xl">
                 <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-blue-50 ring-1 ring-inset ring-white/15">
@@ -196,7 +196,7 @@
             </article>
         </section>
 
-    <?php } else { ?>
+    @else
         <section class="rounded-3xl bg-blue-900 p-6 text-white sm:p-8" aria-labelledby="reservations-title">
             <p class="text-sm font-semibold text-blue-100">Tu cuenta</p>
             <h1 id="reservations-title" class="mt-1 text-3xl font-bold tracking-tight">Mis reservas</h1>
@@ -265,5 +265,5 @@
                 <a href="{{ route('transport.departures') }}#buscar-salida" class="mt-4 inline-flex min-h-11 items-center rounded-xl bg-blue-800 px-4 text-sm font-bold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">Buscar una salida</a>
             </section>
         <?php } ?>
-    <?php } ?>
+    @endif
 </div>
