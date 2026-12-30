@@ -147,7 +147,7 @@
                         @error('booking') <p role="alert" class="mt-3 text-sm font-medium text-red-700">{{ $message }}</p> @enderror
 
                         <div class="mt-4">
-                            @guest
+                            @if (! auth()->check())
                                 @if ($simulatorEnabled)
                                     <a href="{{ route('login') }}" class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-blue-800 px-4 text-center text-sm font-bold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">Inicia sesión para reservar</a>
                                     <p class="mt-2 text-center text-xs leading-5 text-zinc-600">Necesitas una cuenta para guardar tus reservas.</p>
@@ -167,7 +167,7 @@
                                 @else
                                     <button type="button" disabled class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-blue-800 px-4 text-sm font-bold text-white opacity-50">Selecciona un asiento</button>
                                 @endif
-                            @endguest
+                            @endif
                         </div>
 
                         @if ($simulatorEnabled)
