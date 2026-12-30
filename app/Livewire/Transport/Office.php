@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
@@ -233,7 +234,7 @@ class Office extends Component
     {
         Gate::authorize('manage-transport');
         $vehicleId = $this->vehicleFormMode === 'edit' ? $this->editVehicleId : null;
-        $vehicleCodeRule = \Illuminate\Validation\Rule::unique('vehicles', 'code');
+        $vehicleCodeRule = Rule::unique('vehicles', 'code');
         if ($vehicleId !== null) {
             $vehicleCodeRule->ignore($vehicleId);
         }

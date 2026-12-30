@@ -21,8 +21,7 @@ class ManageCatalog
         ?string $driverName = null,
         ?string $driverDocumentNumber = null,
         ?string $driverPhone = null,
-    ): Vehicle
-    {
+    ): Vehicle {
         return DB::transaction(function () use (
             $vehicleId,
             $code,

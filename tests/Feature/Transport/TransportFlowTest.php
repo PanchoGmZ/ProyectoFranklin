@@ -8,6 +8,7 @@ use App\Models\Departure;
 use App\Models\TransportRoute;
 use App\Models\User;
 use App\Models\Vehicle;
+use Carbon\CarbonImmutable;
 use Database\Seeders\PilotCatalogSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -94,7 +95,7 @@ test('the public search filters bookable departures by the selected local travel
     $this->seed(PilotCatalogSeeder::class);
     $departure = transportDeparture();
     $travelDate = $departure->departs_at->setTimezone('America/La_Paz')->format('Y-m-d');
-    $otherDate = \Carbon\CarbonImmutable::parse($travelDate, 'America/La_Paz')->addDay()->format('Y-m-d');
+    $otherDate = CarbonImmutable::parse($travelDate, 'America/La_Paz')->addDay()->format('Y-m-d');
 
     Livewire::test(Departures::class)
         ->set('travelDate', $travelDate)
