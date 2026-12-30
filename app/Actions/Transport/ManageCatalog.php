@@ -40,7 +40,7 @@ class ManageCatalog
                 ]);
             }
 
-            $prefix = $vehicle?->seat_prefix ?? $this->uniqueSeatPrefix($brand, $model);
+            $prefix = $vehicle->seat_prefix ?? $this->uniqueSeatPrefix($brand, $model);
             $vehicle ??= new Vehicle;
             $vehicle->fill([
                 'code' => trim($code), 'brand' => trim($brand), 'model' => trim($model),

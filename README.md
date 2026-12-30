@@ -21,6 +21,10 @@ Plataforma web responsive para consultar salidas, administrar la operación y pr
 Desde PowerShell, dentro de la carpeta del proyecto:
 
 ```powershell
+$expresoPhp = Join-Path $env:USERPROFILE '.config\herd-lite\bin\php.exe'
+$env:PATH = "$(Split-Path $expresoPhp);$env:PATH"
+php -v
+
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 composer install
 ```
@@ -28,23 +32,21 @@ composer install
 Revisa la conexión MySQL en `.env` y establece la contraseña local allí. El archivo `.env` está excluido de Git.
 
 ```powershell
-php artisan key:generate
+& $expresoPhp artisan key:generate
 npm install
-php artisan migrate
-php artisan db:seed --class=PilotCatalogSeeder
+& $expresoPhp artisan migrate
+& $expresoPhp artisan db:seed --class=PilotCatalogSeeder
 npm run build
 ```
 
-Para trabajar con recarga de frontend, usa `npm run dev` en una terminal y `php artisan serve` en otra. La página pública está en `/` y `/salidas`; la operación de secretaría está en `/secretaria` para cuentas autorizadas.
-
-Si Windows tiene varias versiones de PHP, confirma que los comandos de Laravel usen PHP 8.5.
+Para trabajar con recarga de frontend, deja `npm run dev` corriendo en una terminal y, en otra PowerShell, vuelve a definir `$expresoPhp` y ejecuta `& $expresoPhp artisan serve`. La página pública está en `/` y `/salidas`; la operación de secretaría está en `/secretaria` para cuentas autorizadas.
 
 ## Acceso de secretaría
 
 La cuenta debe existir y tener el correo verificado. Una persona con acceso al servidor puede habilitarla con:
 
 ```powershell
-php artisan transport:office-access correo-de-la-secretaria@empresa.com
+& $expresoPhp artisan transport:office-access correo-de-la-secretaria@empresa.com
 ```
 
 ## Estado de reservas y pagos
@@ -62,5 +64,8 @@ La API bajo `/api/v1` ofrece consultas públicas de rutas, salidas y asientos. S
 ## Pruebas
 
 ```powershell
-php artisan test
+$expresoPhp = Join-Path $env:USERPROFILE '.config\herd-lite\bin\php.exe'
+& $expresoPhp artisan test
 ```
+
+Las pruebas usan SQLite en memoria según `phpunit.xml`, así que no necesitan la instancia MySQL ni modifican la base local configurada en `.env`.

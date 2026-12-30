@@ -73,6 +73,7 @@ class Office extends Component
 
     public ?int $departureId = null;
 
+    /** @var list<int|string> */
     public array $seatIds = [];
 
     public string $cancellationReason = '';
@@ -87,6 +88,7 @@ class Office extends Component
 
     public ?int $reportDepartureId = null;
 
+    /** @var array<int, bool> */
     public array $editingVehicleHasDepartures = [];
 
     #[Locked]
@@ -376,6 +378,7 @@ class Office extends Component
     public function render(ManageBookings $bookings): View
     {
         Gate::authorize('manage-transport');
+        /** @var array<string, list<string>> $vehicleCatalog */
         $vehicleCatalog = config('transport_vehicles.makes', []);
         $vehicleMakes = array_keys($vehicleCatalog);
         sort($vehicleMakes, SORT_NATURAL | SORT_FLAG_CASE);
@@ -429,6 +432,7 @@ class Office extends Component
         return $this->validate(['departureId' => ['required', 'integer', 'exists:departures,id']])['departureId'];
     }
 
+    /** @return list<int> */
     private function validatedSeats(): array
     {
         $capacity = $this->departureId
@@ -440,6 +444,6 @@ class Office extends Component
             'seatIds.*' => ['required', 'integer', 'distinct', 'min:1'],
         ]);
 
-        return array_map(intval(...), $data['seatIds']);
+        return array_values(array_map(intval(...), $data['seatIds']));
     }
 }

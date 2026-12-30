@@ -89,7 +89,7 @@ class BookingApiController extends Controller
         ]);
 
         $reference = strtolower($data['request_id']);
-        $bookings->book($request->user(), (int) $data['departure_id'], array_map(intval(...), $data['seat_ids']), $reference);
+        $bookings->book($request->user(), (int) $data['departure_id'], array_values(array_map(intval(...), $data['seat_ids'])), $reference);
 
         return $this->reservation($request, $reference);
     }
@@ -123,11 +123,13 @@ class BookingApiController extends Controller
         return $record;
     }
 
+    /** @return array{id: int, origin: string, destination: string} */
     private function routeData(TransportRoute $route): array
     {
         return ['id' => $route->id, 'origin' => $route->origin->name, 'destination' => $route->destination->name];
     }
 
+    /** @return array{reference: string, status: string, departure_id: int, departs_at: string, seat_count: int, total_minor: int, currency: string, payment_status: ?string, expires_at: ?string, receipt_reference: ?string} */
     private function reservationData(stdClass $reservation): array
     {
         return [
@@ -144,6 +146,7 @@ class BookingApiController extends Controller
         ];
     }
 
+    /** @param array<array-key, mixed> $data */
     private function uncached(array $data): JsonResponse
     {
         return response()->json(['data' => $data])->header('Cache-Control', 'private, no-store');

@@ -14,6 +14,7 @@ class ManageBookings
 {
     public function __construct(private readonly PaymentProvider $provider) {}
 
+    /** @return array<int, string> */
     public function availableSeats(int $departureId): array
     {
         return DB::table('departure_seats as inventory')
@@ -131,11 +132,12 @@ class ManageBookings
     {
         Gate::forUser($actor)->authorize('manage-transport');
         $before = DB::table('reservations')->where('reference', $reservationReference)->where('channel', 'office')->first();
-        abort_unless($before, 404);
+        abort_unless($before !== null, 404);
 
         return DB::transaction(function () use ($actor, $before): string {
             $departure = Departure::query()->lockForUpdate()->findOrFail($before->departure_id);
             $reservation = DB::table('reservations')->where('id', $before->id)->lockForUpdate()->first();
+            abort_unless($reservation !== null, 404);
             $receipt = DB::table('sales')->where('reservation_id', $reservation->id)->value('receipt_reference');
             if ($receipt) {
                 return $receipt;
@@ -161,7 +163,7 @@ class ManageBookings
         abort_unless(app()->environment(['local', 'testing']) && $actor->hasVerifiedEmail(), 403);
         $reservation = DB::table('reservations')->where('user_id', $actor->id)->where('channel', 'web')
             ->where('id', $reservationId)->first();
-        abort_unless($reservation, 404);
+        abort_unless($reservation !== null, 404);
 
         DB::transaction(function () use ($reservation, $outcome): void {
             $departure = Departure::query()->lockForUpdate()->findOrFail($reservation->departure_id);
@@ -169,7 +171,7 @@ class ManageBookings
             $provider = $this->provider->name();
             $order = DB::table('payment_orders')->where('reservation_id', $current->id)->where('provider', $provider)
                 ->lockForUpdate()->first();
-            abort_unless($order, 404);
+            abort_unless($order !== null, 404);
             $eventId = $this->provider->eventId($order->reference, $outcome);
             if (DB::table('payment_events')->where('provider', $provider)->where('provider_event_id', $eventId)->exists()) {
                 return;
@@ -275,8 +277,9 @@ class ManageBookings
             ->value('vehicles.passenger_capacity');
         $this->ensure(count($seatIds) >= 1 && count($seatIds) <= $capacity
             && count(array_unique($seatIds)) === count($seatIds), 'Selecciona asientos distintos dentro de la capacidad de este vehículo.');
-        $this->ensure(DB::table('departure_seats')->where('departure_id', $departureId)->whereIn('id', $seatIds)
-            ->orderBy('id')->lockForUpdate()->get()->count() === count($seatIds), 'Uno de los asientos no pertenece a la salida.');
+        $lockedSeats = DB::table('departure_seats')->where('departure_id', $departureId)->whereIn('id', $seatIds)
+            ->orderBy('id')->lockForUpdate()->get();
+        $this->ensure(count($lockedSeats) === count($seatIds), 'Uno de los asientos no pertenece a la salida.');
 
         $expiredIds = DB::table('reservation_seats as assigned')
             ->join('reservations as reservation', 'reservation.id', '=', 'assigned.reservation_id')

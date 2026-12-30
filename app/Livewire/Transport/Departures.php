@@ -22,6 +22,7 @@ class Departures extends Component
 
     public ?string $travelDate = null;
 
+    /** @var list<int|string> */
     public array $seatIds = [];
 
     #[Locked]
@@ -79,7 +80,7 @@ class Departures extends Component
             'seatIds.*' => ['required', 'integer', 'distinct', 'min:1'],
         ]);
         try {
-            $bookings->book(auth()->user(), $input['departureId'], array_map(intval(...), $input['seatIds']), $this->requestReference);
+            $bookings->book(auth()->user(), $input['departureId'], array_values(array_map(intval(...), $input['seatIds'])), $this->requestReference);
         } catch (ValidationException $exception) {
             $this->addError('booking', $exception->validator->errors()->first());
             $this->seatIds = [];
