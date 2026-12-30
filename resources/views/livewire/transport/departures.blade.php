@@ -1,5 +1,5 @@
 <div class="space-y-8">
-    @if ($viewMode === 'search')
+    <?php if ($viewMode === 'search') { ?>
         <section class="grid gap-6 rounded-3xl bg-blue-900 p-6 text-white shadow-sm sm:p-8 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:p-10" aria-labelledby="booking-title">
             <div class="max-w-xl">
                 <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-blue-50 ring-1 ring-inset ring-white/15">
@@ -196,7 +196,7 @@
             </article>
         </section>
 
-    @else
+    <?php } else { ?>
         <section class="rounded-3xl bg-blue-900 p-6 text-white sm:p-8" aria-labelledby="reservations-title">
             <p class="text-sm font-semibold text-blue-100">Tu cuenta</p>
             <h1 id="reservations-title" class="mt-1 text-3xl font-bold tracking-tight">Mis reservas</h1>
@@ -207,7 +207,7 @@
             <div role="status" class="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-900">{{ session('transport_status') }}</div>
         @endif
 
-        @forelse ($reservations as $reservation)
+        <?php if ($reservations->isNotEmpty()) { foreach ($reservations as $reservation) { ?>
                     @php
                         $reservationStatus = match ($reservation->status) {
                             'held' => 'Apartada',
@@ -258,12 +258,12 @@
                             </div>
                         </div>
                     </article>
-        @empty
+        <?php } } else { ?>
             <section class="rounded-2xl border border-dashed border-blue-200 bg-white px-5 py-10 text-center">
                 <h2 class="font-bold text-blue-950">Todavía no tienes reservas</h2>
                 <p class="mt-1 text-sm text-zinc-600">Cuando apartes un viaje, aparecerá aquí con su estado y referencia.</p>
                 <a href="{{ route('transport.departures') }}#buscar-salida" class="mt-4 inline-flex min-h-11 items-center rounded-xl bg-blue-800 px-4 text-sm font-bold text-white hover:bg-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">Buscar una salida</a>
             </section>
-        @endforelse
-    @endif
+        <?php } ?>
+    <?php } ?>
 </div>
